@@ -16,7 +16,7 @@ nav {
     margin: 0;
 }
 
-.nav-link {
+.nav-links {
     display: flex;
     list-style: none;
     gap: 2rem;
@@ -24,12 +24,12 @@ nav {
     padding: 0;
 }
 
-.nav-link a {
+.nav-links a {
     color: white;
     text-decoration: none;
 }
 
-.nav-link a:hover {
+.nav-links a:hover {
     text-decoration: underline;
 }
 
