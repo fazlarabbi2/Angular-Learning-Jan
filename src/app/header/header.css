@@ -27,10 +27,18 @@ nav {
 .nav-links a {
     color: white;
     text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
 }
 
 .nav-links a:hover {
     text-decoration: underline;
+}
+
+.nav-links a.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
 }
 
 /* .nav-links */
