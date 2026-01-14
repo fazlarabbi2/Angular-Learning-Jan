@@ -1,20 +1,22 @@
 import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-sip-calculator',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './sip-calculator.html',
   styleUrl: './sip-calculator.css',
 })
+
+
 export class SipCalculator {
   title: string = 'SIP Investment Calculator';
 
   // For property binding examples
-  logoUrl: string = "../assets/sip-logo.png";
   buttonToolTip: string = "Click to calculate SIP returns";
 
-  // For Safe navigation demo
-  fundName: string | null = null;
+  // // For Safe navigation demo
+  // fundName: string | null = null;
 
   // Input Parameters
   monthlyAmount: number = 5000; // in currency units
@@ -55,49 +57,63 @@ export class SipCalculator {
   }
 
   // Method to adjust monthly amount
-  adjustAmount(amount: number): void {
-    this.monthlyAmount = Math.max(0, this.monthlyAmount + amount);
-  }
+  // adjustAmount(amount: number): void {
+  //   this.monthlyAmount = Math.max(0, this.monthlyAmount + amount);
+  // }
 
   // Method to show event details
-  showEventDetails(event: MouseEvent): void {
-    console.log("Clicked at coordinates: ", event.clientX, event.clientY);
+  // showEventDetails(event: MouseEvent): void {
+  //   console.log("Clicked at coordinates: ", event.clientX, event.clientY);
+  // }
+
+  // // Input event handler
+  // updateMonthlyAmount(event: Event): void {
+  //   const target = event.target as HTMLInputElement;
+  //   const value: number = +target.value;
+
+  //   if (isNaN(value)) {
+  //     this.monthlyAmount = 0;
+  //   }
+  //   else {
+  //     this.monthlyAmount = value;
+  //   }
+  // }
+
+  // updatePeriod(event: Event): void {
+  //   const target = event.target as HTMLInputElement;
+  //   const value: number = +target.value;
+
+  //   if (isNaN(value) || value <= 0) {
+  //     this.investmentPeriod = 1;
+  //   }
+  //   else {
+  //     this.investmentPeriod = value;
+  //   }
+  // }
+
+  // updateReturnRate(event: Event): void {
+  //   const target = event.target as HTMLInputElement;
+  //   const value: number = +target.value;
+
+  //   if (isNaN(value) || value <= 0) {
+  //     this.expectedRateOfReturn = 1;
+  //   }
+  //   else {
+  //     this.expectedRateOfReturn = value;
+  //   }
+
+  onPeriodComplete(event: Event): void {
+    console.log("Change event fired for investment period");
   }
 
-  // Input event handler
-  updateMonthlyAmount(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const value: number = +target.value;
+  // Property to tracking currently editing field
+  currentlyEditing: string = '';
 
-    if (isNaN(value)) {
-      this.monthlyAmount = 0;
-    }
-    else {
-      this.monthlyAmount = value;
-    }
+  onFieldFocus(fieldName: string): void {
+    this.currentlyEditing = fieldName;
   }
 
-  updatePeriod(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const value: number = +target.value;
-
-    if (isNaN(value) || value <= 0) {
-      this.investmentPeriod = 1;
-    }
-    else {
-      this.investmentPeriod = value;
-    }
-  }
-
-  updateReturnRate(event: Event): void {
-    const target = event.target as HTMLInputElement;
-    const value: number = +target.value;
-
-    if (isNaN(value) || value <= 0) {
-      this.expectedRateOfReturn = 1;
-    }
-    else {
-      this.expectedRateOfReturn = value;
-    }
+  onFieldBlur(): void {
+    this.currentlyEditing = '';
   }
 }
